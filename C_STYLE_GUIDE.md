@@ -210,9 +210,9 @@ uint8_t a, b; /* Not allowed */
 
 #### 4.1.2 Pointer Variables
 
-* Suffix pointer variables with `_p`: `uint8_t *data_p;`
-* Suffix pointer-to-pointer variables with `_pp`: `uint8_t **data_pp;`
-* Suffix function-pointer variables with `_fp`: `void (*handler_fp)(int);`
+* Prefix pointer variables with `p_`, with the star on the type: `uint8_t* p_data;`
+* Prefix pointer-to-pointer variables with `pp_`: `uint8_t** pp_data;`
+* Prefix function-pointer variables with `fp_`: `void (*fp_handler)(int);`
 
 #### 4.1.3 Boolean Variables
 
@@ -239,11 +239,11 @@ Prefix file-static objects with `s_`:
 static uint32_t s_counter;
 ```
 
-The static prefix and a pointer suffix combine when both apply, prefix
-first and suffix last:
+The static prefix and a pointer prefix combine when both apply, static
+prefix first:
 
 ```
-static uint8_t *s_buffer_p;
+static uint8_t* s_p_buffer;
 ```
 
 ### 4.2 Functions

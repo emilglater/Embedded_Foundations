@@ -11,10 +11,11 @@ ColumnLimit: 80
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
+ContinuationIndentWidth: 4
 
 # ---------------------------------- Braces ---------------------------------- #
-# K&R style everywhere
-BreakBeforeBraces: Linux
+# Allman style: every brace on its own line.
+BreakBeforeBraces: Allman
 # Force braces onto every if/for/while body, even single-statement ones.
 InsertBraces: true
 # Never collapse enums/functions/case bodies onto one line, regardless of
@@ -22,12 +23,16 @@ InsertBraces: true
 AllowShortCaseExpressionOnASingleLine: false
 AllowShortEnumsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: None
+Cpp11BracedListStyle: false
 
 # --------------------------------- Pointers --------------------------------- #
-PointerAlignment: Right
+PointerAlignment: Left
 QualifierAlignment: Left
 
 # -------------------------------- Alignment --------------------------------- #
+# Don't line up wrapped arguments or operands under the opening '('.
+AlignAfterOpenBracket: DontAlign
+AlignOperands: DontAlign
 AlignArrayOfStructures: Left
 AlignEscapedNewlines: Left
 AlignConsecutiveAssignments:
@@ -41,6 +46,14 @@ AlignConsecutiveDeclarations:
 AlignConsecutiveMacros:
   Enabled: true
   AcrossComments: true
+
+# ------------------------------ Line breaking ------------------------------- #
+# Fill the first line with as many parameters/arguments as fit and wrap the
+# rest, instead of moving them all to the next line or breaking right after
+# the opening '('.
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowAllArgumentsOnNextLine: false
+PenaltyBreakBeforeFirstCallParameter: 1000
 
 # --------------------------------- Includes --------------------------------- #
 # Module's own header first (handled automatically via main-header

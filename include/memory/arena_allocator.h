@@ -14,10 +14,10 @@
  * @brief   Linear/Arena allocator that uses memory from a buffer provided by
  *          the caller.
  * @defgroup   memory_arena_allocator Arena Allocator
- * @ingroup memory 
+ * @ingroup memory
  * @since   0.1.0
  * @version 0.1.0
- * @details Allocations are provided from the buffer in order and cannot be 
+ * @details Allocations are provided from the buffer in order and cannot be
  *          freed individually. All allocations are released together when
  *          calling for arena_free_all().
  * @{
@@ -34,10 +34,10 @@
  */
 typedef struct arena_t
 {
-    uint8_t*    p_buffer;           /**< Start of the backing buffer. */
-    size_t      buffer_length;      /**< Size of the backing buffer in bytes. */
-    size_t      previous_offset;    /**< Offset of the most recent allocation */
-    size_t      current_offset;     /**< Offset of the first unused byte. */
+    uint8_t* p_buffer;        /**< Start of the backing buffer. */
+    size_t   buffer_length;   /**< Size of the backing buffer in bytes. */
+    size_t   previous_offset; /**< Offset of the most recent allocation */
+    size_t   current_offset;  /**< Offset of the first unused byte. */
 } arena_t;
 
 /**
@@ -76,7 +76,7 @@ void* arena_alloc(arena_t* p_arena, size_t size);
  *          allocation creates a new allocation and copies the data from the
  *          old space. Shrinking an allocation, while the matches the new
  *          alignment keeps the allocation in place, else creates new allocation
- *          and copies data. If @p p_old_memory is NULL or @p old_size is 0, 
+ *          and copies data. If @p p_old_memory is NULL or @p old_size is 0,
  *          this behaves like arena_alloc_align().
  * @param   p_arena A pointer to the arena the allocation belongs to.
  * @param   p_old_memory A pointer to the old allocation to resize.

@@ -66,7 +66,7 @@ void* arena_alloc_align(arena_t* p_arena, size_t size, size_t alignment)
 
     if ((new_offset + size) <= p_arena->buffer_length)
     {
-        void *p_allocation       = &p_arena->p_buffer[new_offset];
+        void* p_allocation       = &p_arena->p_buffer[new_offset];
         p_arena->previous_offset = new_offset;
         p_arena->current_offset  = new_offset + size;
 
@@ -154,7 +154,7 @@ void* arena_resize_align(arena_t* p_arena, void* p_old_memory, size_t old_size,
 void* arena_resize(arena_t* p_arena, void* p_old_memory, size_t old_size,
     size_t new_size)
 {
-    return arena_resize_align(p_arena, p_old_memory, old_size, new_size, 
+    return arena_resize_align(p_arena, p_old_memory, old_size, new_size,
         DEFAULT_ALIGNMENT);
 }
 
@@ -167,7 +167,7 @@ void arena_free(arena_t* p_arena, void* pointer)
 
 void arena_free_all(arena_t* p_arena)
 {
-    if(p_arena != NULL)
+    if (p_arena != NULL)
     {
         p_arena->previous_offset = 0;
         p_arena->current_offset  = 0;
