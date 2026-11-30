@@ -1,0 +1,4 @@
+/**
+ * @defgroup memory Memory
+ * @brief Memory allocators and helpers for working with raw memory.
+ */

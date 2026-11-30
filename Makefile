@@ -94,6 +94,9 @@ CPPCHECK_THREADS := 10
 CPPCHECK_FLAGS := --verbose
 CPPCHECK_FLAGS += --error-exitcode=1
 CPPCHECK_FLAGS += --suppress=missingIncludeSystem
+# MISRA C:2012 Rule 15.5 (Advisory) disapplied project-wide: early returns
+# for guard clauses keep functions more readable than a single exit point.
+CPPCHECK_FLAGS += --suppress=misra-c2012-15.5
 CPPCHECK_FLAGS += --inline-suppr
 CPPCHECK_FLAGS += -I$(INCLUDE_DIR) -I$(SRC_DIR)
 CPPCHECK_FLAGS += -D_GNU_SOURCE
