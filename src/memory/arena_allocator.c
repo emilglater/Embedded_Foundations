@@ -94,25 +94,25 @@ void* arena_resize_align(arena_t* p_arena, void* p_old_memory, size_t old_size,
 
     /* Address arithmetic must be computed on the absolute address. */
     /* cppcheck-suppress misra-c2012-11.4 */
-    uintptr_t arena_beginning       = (uintptr_t)p_arena->p_buffer;
-    uintptr_t arena_current_address = arena_beginning + p_arena->current_offset;
-    uintptr_t arena_max_address     = arena_beginning + p_arena->buffer_length;
-    uintptr_t previous_address = arena_beginning + p_arena->previous_offset;
+    uintptr_t arena_start            = (uintptr_t)p_arena->p_buffer;
+    uintptr_t arena_current_address  = arena_start + p_arena->current_offset;
+    uintptr_t arena_end              = arena_start + p_arena->buffer_length;
+    uintptr_t arena_previous_address = arena_start + p_arena->previous_offset;
     /* Address arithmetic must be computed on the absolute address. */
     /* cppcheck-suppress misra-c2012-11.6 */
-    uintptr_t old_address      = (uintptr_t)p_old_memory;
+    uintptr_t old_address            = (uintptr_t)p_old_memory;
 
     if ((p_old_memory == NULL) || (old_size == 0U))
     {
         return arena_alloc_align(p_arena, new_size, alignment);
     }
-    else if ((old_address >= arena_beginning) &&
+    else if ((old_address >= arena_start) &&
         (old_address < arena_current_address))
     {
-        if ((old_address == previous_address) &&
+        if ((old_address == arena_previous_address) &&
             ((old_address & (alignment - 1U)) == 0U))
         {
-            if (new_size <= (arena_max_address - previous_address))
+            if (new_size <= (arena_end - arena_previous_address))
             {
                 if (new_size > old_size)
                 {

@@ -24,11 +24,6 @@
  */
 
 /**
- * @brief   Alignment used by arena_alloc() and arena_resize().
- */
-#define DEFAULT_ALIGNMENT (2U * sizeof(void*))
-
-/**
  * @brief   State of an arena allocator.
  * @details Initialize using arena_init().
  */
@@ -62,7 +57,7 @@ void* arena_alloc_align(arena_t* p_arena, size_t size, size_t alignment);
 
 /**
  * @brief   Allocate memory aligned to #DEFAULT_ALIGNMENT.
- * @details calls arena_alloc_align() with #DEFAULT_ALIGNMENT.
+ * @details Calls arena_alloc_align() with #DEFAULT_ALIGNMENT.
  * @param   p_arena A pointer to the arena to allocate from.
  * @param   size Number of bytes to allocate.
  * @return  A pointer to the allocated memory.
