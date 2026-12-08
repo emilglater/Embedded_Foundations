@@ -110,7 +110,7 @@ void* stack_alloc(stack_t* p_stack, size_t size)
     return stack_alloc_align(p_stack, size, DEFAULT_ALIGNMENT);
 }
 
-void stack_free(stack_t* p_stack, void* pointer)
+void stack_free(stack_t* p_stack, const void* pointer)
 {
     if ((p_stack == NULL) || (pointer == NULL))
     {

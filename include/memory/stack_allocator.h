@@ -88,7 +88,7 @@ void* stack_alloc(stack_t* p_stack, size_t size);
  * @param   p_stack A pointer to the stack the allocation belongs to.
  * @param   pointer A pointer to the allocation to free.
  */
-void stack_free(stack_t* p_stack, void* pointer);
+void stack_free(stack_t* p_stack, const void* pointer);
 
 /**
  * @brief   Release all allocations and reset stack to empty state.
