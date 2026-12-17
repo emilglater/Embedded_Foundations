@@ -25,6 +25,7 @@ void test_arena_init(void)
 {
     // Testing that it just returns and doesn't crash the test
     arena_init(NULL, g_buffer, TESTING_BUFFER_SIZE);
+    arena_init(&g_arena, NULL, TESTING_BUFFER_SIZE - 1U);
 
     TEST_ASSERT_EQUAL_PTR(g_buffer, g_arena.p_buffer);
     TEST_ASSERT_EQUAL_size_t(TESTING_BUFFER_SIZE, g_arena.buffer_length);
@@ -33,7 +34,6 @@ void test_arena_init(void)
 
     void* p_address = arena_alloc_align(&g_arena, 1U, 1U);
     TEST_ASSERT_NOT_NULL(p_address);
-    arena_init(&g_arena, NULL, TESTING_BUFFER_SIZE - 1U);
 
     TEST_ASSERT_EQUAL_PTR(g_buffer, g_arena.p_buffer);
     TEST_ASSERT_EQUAL_size_t(TESTING_BUFFER_SIZE, g_arena.buffer_length);
@@ -112,7 +112,7 @@ void test_arena_resize_align(void)
 void test_arena_resize(void)
 {
     arena_t arena = { 0 };
-    uint8_t buffer[DEFAULT_ALIGNMENT * 3] = { 0 };
+    uint8_t buffer[DEFAULT_ALIGNMENT * 3U] = { 0 };
     arena_init(&arena, buffer, sizeof(buffer));
 
     void* p_address1 = arena_resize(&arena, NULL, 0U, 3U);
