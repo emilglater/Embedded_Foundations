@@ -101,7 +101,7 @@ void* stack_alloc_align(stack_t* p_stack, size_t size, size_t alignment)
 {
     void* p_new_address = alloc_align_no_memset(p_stack, size, alignment);
 
-    if(p_new_address != NULL)
+    if (p_new_address != NULL)
     {
         (void)memset(p_new_address, 0, size);
     }
@@ -154,7 +154,7 @@ void stack_free(stack_t* p_stack, const void* pointer)
 
 void stack_free_all(stack_t* p_stack)
 {
-    if(p_stack != NULL)
+    if (p_stack != NULL)
     {
         p_stack->current_offset  = 0;
         p_stack->previous_offset = 0;
